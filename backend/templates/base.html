@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shoplite{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">🛍️ Shoplite</a>
+    <nav>
+      <a href="/">Shop</a>
+      <a href="/docs">API Docs</a>
+      <a class="cart-link" href="/cart">🛒 Cart ({{ cart_count }}) · {{ format_price(cart_subtotal) }}</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    Shoplite — a lightweight FastAPI storefront. Products from DummyJSON.
+  </footer>
+</body>
+</html>

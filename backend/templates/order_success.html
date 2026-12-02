@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed — Shoplite{% endblock %}
+{% block content %}
+<h1>Thank you for your order! 🎉</h1>
+{% if order %}
+<p>Your order <strong>{{ order.order_id }}</strong> is confirmed.</p>
+<p>{{ order.item_count }} item{{ "s" if order.item_count != 1 }} · Total {{ format_price(order.total) }}</p>
+<ul>
+  {% for item in order.items %}
+  <li>{{ item.title }} × {{ item.quantity }} — {{ format_price(item.line_total) }}</li>
+  {% endfor %}
+</ul>
+<p>A confirmation would be sent to {{ order.email }} (demo — no email is actually sent).</p>
+{% elif order_id %}
+<p>Your order <strong>{{ order_id }}</strong> is confirmed.</p>
+{% else %}
+<p>Your order is confirmed.</p>
+{% endif %}
+<p><a class="button" href="/">Continue shopping</a></p>
+{% endblock %}

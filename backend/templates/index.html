@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Shop — Shoplite{% endblock %}
+{% block content %}
+<h1>Shop</h1>
+
+<form class="filters" method="get" action="/">
+  <input type="search" name="q" placeholder="Search products…" value="{{ q }}">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+    <option value="{{ c.slug }}" {% if category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort">
+    <option value="featured" {% if sort == "featured" %}selected{% endif %}>Featured</option>
+    <option value="price-asc" {% if sort == "price-asc" %}selected{% endif %}>Price: low to high</option>
+    <option value="price-desc" {% if sort == "price-desc" %}selected{% endif %}>Price: high to low</option>
+    <option value="rating" {% if sort == "rating" %}selected{% endif %}>Top rated</option>
+  </select>
+  <button type="submit">Apply</button>
+</form>
+
+<p class="muted">{{ total }} product{{ "s" if total != 1 }} · page {{ page }} of {{ total_pages }}</p>
+
+{% if products %}
+<div class="grid">
+  {% for p in products %}
+  <article class="card">
+    <a href="/products/{{ p.id }}">
+      <img src="{{ p.thumbnail }}" alt="{{ p.title }}" loading="lazy">
+    </a>
+    <div class="card-body">
+      <span class="category">{{ p.category }}</span>
+      <h2><a href="/products/{{ p.id }}">{{ p.title }}</a></h2>
+      <p class="rating">★ {{ "%.1f"|format(p.rating) }} · {{ p.stock }} in stock</p>
+      <p class="price">
+        <strong>{{ format_price(p.discounted_price) }}</strong>
+        {% if p.discount_percentage %}<s>{{ format_price(p.price) }}</s>{% endif %}
+      </p>
+      <form method="post" action="/cart/add">
+        <input type="hidden" name="product_id" value="{{ p.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit">Add to Cart</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<nav class="pagination">
+  {% if page > 1 %}
+  <a href="/?q={{ q }}&category={{ category }}&sort={{ sort }}&page={{ page - 1 }}">← Previous</a>
+  {% endif %}
+  {% if page < total_pages %}
+  <a href="/?q={{ q }}&category={{ category }}&sort={{ sort }}&page={{ page + 1 }}">Next →</a>
+  {% endif %}
+</nav>
+{% else %}
+<p>No products found. Try a different search or category.</p>
+{% endif %}
+{% endblock %}

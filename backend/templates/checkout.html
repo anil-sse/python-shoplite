@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Shoplite{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="checkout-grid">
+  <form method="post" action="/checkout">
+    <label>Name
+      <input type="text" name="name" value="{{ values.get('name', '') }}" required>
+      {% if errors.get('name') %}<span class="error">{{ errors['name'] }}</span>{% endif %}
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ values.get('email', '') }}" required>
+      {% if errors.get('email') %}<span class="error">{{ errors['email'] }}</span>{% endif %}
+    </label>
+    <label>Address
+      <input type="text" name="address" value="{{ values.get('address', '') }}" required>
+      {% if errors.get('address') %}<span class="error">{{ errors['address'] }}</span>{% endif %}
+    </label>
+    <label>City
+      <input type="text" name="city" value="{{ values.get('city', '') }}" required>
+      {% if errors.get('city') %}<span class="error">{{ errors['city'] }}</span>{% endif %}
+    </label>
+    <label>Postal code
+      <input type="text" name="postal_code" value="{{ values.get('postal_code', '') }}" required>
+      {% if errors.get('postal_code') %}<span class="error">{{ errors['postal_code'] }}</span>{% endif %}
+    </label>
+    <button type="submit">Place Order</button>
+    <p class="muted">Demo checkout — no payment is taken.</p>
+  </form>
+
+  <aside class="summary">
+    <h2>Order summary</h2>
+    {% for item in summary.items %}
+    <p>{{ item.title }} × {{ item.quantity }} — {{ format_price(item.line_total) }}</p>
+    {% endfor %}
+    <p>Subtotal: {{ format_price(summary.subtotal) }}</p>
+    <p>Shipping: {% if summary.shipping == 0 %}Free{% else %}{{ format_price(summary.shipping) }}{% endif %}</p>
+    <p><strong>Total: {{ format_price(summary.total) }}</strong></p>
+  </aside>
+</div>
+{% endblock %}
